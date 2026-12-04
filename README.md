@@ -15,11 +15,23 @@ su `utun0`.
 3. Installa prima il `.deb` (`dpkg -i`), poi l'IPA (`installipa`).
 4. Apri NineGuard, importa il QR del profilo WireGuard e tocca Connetti.
 
-L'app è in italiano, inglese, francese, tedesco e spagnolo e segue la
-lingua dell'iPad (le altre lingue usano l'inglese).
-
 Dettagli, requisiti, uso e risoluzione dei problemi:
 **[GUIDA.md](GUIDA.md)** (italiano / English).
+
+## Lingua
+
+L'app è in italiano, inglese, francese, tedesco e spagnolo. Non ha
+un'impostazione propria: segue la lingua dell'iPad, e con qualsiasi altra
+lingua di sistema usa l'inglese. Per cambiarla:
+
+1. **Impostazioni → Generali → Lingua e zona → Lingua iPad** (su iPhone:
+   **Lingua iPhone**), scegli la lingua e conferma.
+2. Dopo il riavvio dell'interfaccia di iOS, riapri NineGuard.
+
+Profili e configurazione non cambiano. Dettagli nella GUIDA:
+[Lingua dell'app](GUIDA.md#lingua-dellapp) /
+[App language](GUIDA.md#app-language). Le traduzioni stanno in
+`tools/localization/strings.py`.
 
 ## Struttura
 
