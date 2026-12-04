@@ -281,7 +281,7 @@ prima di questa sessione).
   `DEVICE_PHASE_net=OK`. SIOCAIFADDR e RTM_ADD funzionano sul kernel iOS 9.
   (Sull'iPad non c'è `netstat`; dopo STOP la utun viene distrutta.)
 - `TestPeer/build-test-peer.sh`: OK con Go 1.14.15 locale, `SELFTEST=OK`.
-- Gate 7 (`peer`, ngtestpeer sul PC 10.10.99.2 porta UDP 51830, ufw non ha
+- Gate 7 (`peer`, ngtestpeer sul PC (IP LAN del PC) porta UDP 51830, ufw non ha
   bloccato): **OK** — `UDP_ECHO=OK`, `STATS=OK PEERS=1 HANDSHAKE_AGE=1
   TX=228 RX=172 NET=UP`, `DEVICE_PHASE_peer=OK`; lato PC
   `TESTPEER_STATS HANDSHAKE_AGE=5 TX=172 RX=228 UDP_ECHO=1 DROPPED=0`.
@@ -466,3 +466,24 @@ e gate 8 UI superati (sessione 3). Non rifare ABI, route, round-trip, IPC, launc
 i gate 5-7. Prossimo: "Da fare (sessione 4)". Nessuna default route/DNS,
 patch piccole, target iOS 9 ARMv7, niente Git.
 ```
+
+## Sessione 5 (4 dicembre 2026): localizzazione app
+
+App build 18 in italiano, inglese, francese, tedesco e spagnolo; daemon e
+companion invariati (0.3.2).
+
+- `NGLocalization.h`: macro `NGL(@"testo italiano")` = `NSLocalizedString`;
+  la chiave è il testo italiano, quindi senza traduzione (e nel daemon, che
+  compila `NGWGConfigParser.m` ma non ha `.lproj`) resta l'italiano.
+- 82 testi visibili tradotti (UI, stato, statistiche, errori di QR, profilo,
+  IP pubblico, daemon, test Keychain). I comandi e le risposte del
+  protocollo daemon restano invariati.
+- Tabella unica `tools/localization/strings.py`: `check` verifica chiavi
+  mancanti o inutilizzate e segnaposto (`%@`, `%ld`, `%lu`, `%lld`)
+  identici in tutte le lingue; `generate` scrive
+  `Resources/<lingua>.lproj/Localizable.strings` (plist binari). Per un
+  nuovo testo: `NGL(@"...")` nel codice, riga nella tabella, `generate`.
+- `Info.plist`: `CFBundleDevelopmentRegion = en` (lingue non supportate →
+  inglese), `CFBundleLocalizations` = it, en, fr, de, es.
+- Verificato sul device (`iPad2,7`): build 18 installata, tutte e cinque le
+  lingue controllate a mano da Luke.

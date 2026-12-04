@@ -15,6 +15,9 @@ su `utun0`.
 3. Installa prima il `.deb` (`dpkg -i`), poi l'IPA (`installipa`).
 4. Apri NineGuard, importa il QR del profilo WireGuard e tocca Connetti.
 
+L'app è in italiano, inglese, francese, tedesco e spagnolo e segue la
+lingua dell'iPad (le altre lingue usano l'inglese).
+
 Dettagli, requisiti, uso e risoluzione dei problemi:
 **[GUIDA.md](GUIDA.md)** (italiano / English).
 
@@ -27,6 +30,7 @@ Dettagli, requisiti, uso e risoluzione dei problemi:
 | `DaemonPackage/` | Pacchetto companion `.deb` (daemon + engine + launchd) |
 | `Engine/` | Build riproducibile di `wireguard-go` (Go 1.14.15, ARMv7) |
 | `TestPeer/` | `ngtestpeer`, peer WireGuard userspace per i test sul device |
+| `tools/localization/` | Tabella delle traduzioni dell'app (it, en, fr, de, es) e generatore dei `.strings` |
 | `Tunnel/`, `UtunProbe/` | Prototipi iniziali (NetworkExtension, probe utun) |
 
 ## Build
@@ -39,6 +43,7 @@ make clean && make -j2 stage         # app
 make -C DaemonPrototype clean signed # daemon e helper
 make -C DaemonPackage clean package  # companion .deb
 DaemonPrototype/tests/host/run-host-tests.sh
+python3 tools/localization/strings.py check  # traduzioni complete e coerenti
 ```
 
 ## Documentazione

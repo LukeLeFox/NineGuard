@@ -1,4 +1,5 @@
 #import "NGDaemonClient.h"
+#import "NGLocalization.h"
 #import "DaemonPrototype/NGIPCAuth.h"
 #import "DaemonPrototype/NGDaemonPaths.h"
 
@@ -37,7 +38,7 @@ static NSString *const NGDaemonClientErrorDomain =
     if (!startProfile && ![allowed containsObject:command]) {
         NSError *error = [NSError errorWithDomain:NGDaemonClientErrorDomain
             code:3 userInfo:@{NSLocalizedDescriptionKey:
-                @"Comando daemon non consentito"}];
+                NGL(@"Comando daemon non consentito")}];
         if (completion) completion(nil, error);
         return;
     }
@@ -47,7 +48,7 @@ static NSString *const NGDaemonClientErrorDomain =
         if (!NGIPCSecretAvailable() && NGIPCProvisionSecret() != 0) {
             NSError *error = [NSError errorWithDomain:NGDaemonClientErrorDomain
                 code:1 userInfo:@{NSLocalizedDescriptionKey:
-                    @"Impossibile creare il segreto IPC"}];
+                    NGL(@"Impossibile creare il segreto IPC")}];
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (completion) completion(nil, error);
             });
@@ -72,7 +73,7 @@ static NSString *const NGDaemonClientErrorDomain =
 
         NSError *error = [NSError errorWithDomain:NGDaemonClientErrorDomain
             code:2 userInfo:@{NSLocalizedDescriptionKey:
-                @"Demone non raggiungibile o autenticazione fallita"}];
+                NGL(@"Demone non raggiungibile o autenticazione fallita")}];
         dispatch_async(dispatch_get_main_queue(), ^{
             if (completion) completion(nil, error);
         });

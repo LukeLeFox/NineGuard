@@ -28,6 +28,9 @@ Daemon e motore sono installati da un pacchetto `.deb` separato (il
 "companion", `dev.luke.nineguard.daemon`), gestito da `dpkg`. L'app resta
 un'IPA normale: i due si aggiornano in modo indipendente.
 
+L'app è disponibile in italiano, inglese, francese, tedesco e spagnolo e
+segue la lingua impostata sull'iPad (per le altre lingue usa l'inglese).
+
 ### 2. Come funziona
 
 #### Comunicazione app → daemon
@@ -183,7 +186,7 @@ I comandi usano i nomi dei file della Release; se hai compilato, usa
 
    ```bash
    NAME=/tmp/NineGuard-$(date +%s).ipa
-   ssh IPAD "cat > $NAME" < NineGuard-build17-armv7.ipa
+   ssh IPAD "cat > $NAME" < NineGuard-build18-armv7.ipa
    ssh IPAD "installipa $NAME; rm -f $NAME"
    ```
 
@@ -290,6 +293,10 @@ therefore does without NetworkExtension and is split into three parts:
 Daemon and engine are installed by a separate `.deb` package (the
 "companion", `dev.luke.nineguard.daemon`) managed by `dpkg`. The app stays
 a regular IPA: the two are updated independently.
+
+The app is available in Italian, English, French, German and Spanish and
+follows the iPad's language setting (other languages fall back to
+English).
 
 ### 2. How it works
 
@@ -447,7 +454,7 @@ The commands use the Release file names; if you built from source, use
 
    ```bash
    NAME=/tmp/NineGuard-$(date +%s).ipa
-   ssh IPAD "cat > $NAME" < NineGuard-build17-armv7.ipa
+   ssh IPAD "cat > $NAME" < NineGuard-build18-armv7.ipa
    ssh IPAD "installipa $NAME; rm -f $NAME"
    ```
 

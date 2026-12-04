@@ -1,4 +1,5 @@
 #import "NGWGConfigParser.h"
+#import "NGLocalization.h"
 
 @implementation NGWGConfigParser
 
@@ -26,7 +27,7 @@
 
     if (![text isKindOfClass:[NSString class]] ||
         text.length == 0 || text.length > 16384) {
-        return [self reject:@"Dimensione configurazione non valida"
+        return [self reject:NGL(@"Dimensione configurazione non valida")
                       error:error];
     }
 
@@ -65,7 +66,7 @@
 
         if ([line isEqualToString:@"[Interface]"]) {
             if (seenInterface)
-                return [self reject:@"Sezione Interface duplicata"
+                return [self reject:NGL(@"Sezione Interface duplicata")
                               error:error];
 
             seenInterface = YES;
@@ -75,7 +76,7 @@
 
         if ([line isEqualToString:@"[Peer]"]) {
             if (!seenInterface || peers.count >= 32)
-                return [self reject:@"Sezione Peer non valida"
+                return [self reject:NGL(@"Sezione Peer non valida")
                               error:error];
 
             section = [NSMutableDictionary dictionary];
@@ -87,7 +88,7 @@
 
         if (!section || equal.location == NSNotFound)
             return [self reject:
-                [NSString stringWithFormat:@"Sintassi alla riga %ld",
+                [NSString stringWithFormat:NGL(@"Sintassi alla riga %ld"),
                  (long)lineNumber] error:error];
 
         NSString *key = [[line substringToIndex:equal.location]
@@ -103,7 +104,7 @@
             section[key] != nil || value.length == 0) {
             return [self reject:
                 [NSString stringWithFormat:
-                 @"Parametro non supportato o duplicato alla riga %ld",
+                 NGL(@"Parametro non supportato o duplicato alla riga %ld"),
                  (long)lineNumber] error:error];
         }
 
@@ -115,7 +116,7 @@
         peers.count == 0) {
 
         return [self reject:
-            @"Interface incompleta o chiave privata non valida"
+            NGL(@"Interface incompleta o chiave privata non valida")
                       error:error];
     }
 
@@ -124,14 +125,14 @@
             ![peer[@"AllowedIPs"] length]) {
 
             return [self reject:
-                @"Peer incompleto o chiave pubblica non valida"
+                NGL(@"Peer incompleto o chiave pubblica non valida")
                           error:error];
         }
 
         NSString *psk = peer[@"PresharedKey"];
 
         if (psk && ![self keyOK:psk])
-            return [self reject:@"PresharedKey non valida"
+            return [self reject:NGL(@"PresharedKey non valida")
                           error:error];
     }
 

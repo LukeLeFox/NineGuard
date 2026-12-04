@@ -1,4 +1,5 @@
 #import "NGProfileStore.h"
+#import "NGLocalization.h"
 #import "NGKeychainStore.h"
 #import "NGWGConfigParser.h"
 
@@ -27,7 +28,7 @@ static NSString *const NGActiveProfilePeerCountKey =
         if (error) {
             *error = [NSError errorWithDomain:@"dev.luke.nineguard.profile"
                 code:1 userInfo:@{NSLocalizedDescriptionKey:
-                    @"Configurazione non codificabile"}];
+                    NGL(@"Configurazione non codificabile")}];
         }
         return nil;
     }
@@ -40,7 +41,7 @@ static NSString *const NGActiveProfilePeerCountKey =
         if (error) {
             *error = [NSError errorWithDomain:NSOSStatusErrorDomain
                 code:status userInfo:@{NSLocalizedDescriptionKey:
-                    @"Salvataggio Keychain fallito"}];
+                    NGL(@"Salvataggio Keychain fallito")}];
         }
         return nil;
     }

@@ -1,4 +1,5 @@
 #import "NGKeychainSelfTest.h"
+#import "NGLocalization.h"
 #import "NGKeychainStore.h"
 
 @implementation NGKeychainSelfTest
@@ -20,7 +21,7 @@
 
     if (rc != errSecSuccess)
         return [NSString stringWithFormat:
-            @"Scrittura fallita (%ld)", (long)rc];
+            NGL(@"Scrittura fallita (%ld)"), (long)rc];
 
     NSString *failure = nil;
     OSStatus status = errSecSuccess;
@@ -31,7 +32,7 @@
 
     if (status != errSecSuccess || ![read isEqualToData:first]) {
         failure = [NSString stringWithFormat:
-            @"Lettura fallita (%ld)", (long)status];
+            NGL(@"Lettura fallita (%ld)"), (long)status];
     }
 
     if (!failure) {
@@ -40,7 +41,7 @@
 
         if (rc != errSecSuccess)
             failure = [NSString stringWithFormat:
-                @"Aggiornamento fallito (%ld)", (long)rc];
+                NGL(@"Aggiornamento fallito (%ld)"), (long)rc];
     }
 
     if (!failure) {
@@ -50,7 +51,7 @@
         if (status != errSecSuccess ||
             ![read isEqualToData:second])
             failure = [NSString stringWithFormat:
-                @"Verifica aggiornamento fallita (%ld)",
+                NGL(@"Verifica aggiornamento fallita (%ld)"),
                 (long)status];
     }
 
@@ -58,7 +59,7 @@
 
     if (rc != errSecSuccess)
         return [NSString stringWithFormat:
-            @"Cancellazione fallita (%ld)", (long)rc];
+            NGL(@"Cancellazione fallita (%ld)"), (long)rc];
 
     if (failure) return failure;
 
@@ -67,10 +68,10 @@
 
     if (read != nil || status != errSecItemNotFound)
         return [NSString stringWithFormat:
-            @"Verifica cancellazione fallita (%ld)",
+            NGL(@"Verifica cancellazione fallita (%ld)"),
             (long)status];
 
-    return @"Keychain OK: 4 test superati";
+    return NGL(@"Keychain OK: 4 test superati");
 }
 
 @end

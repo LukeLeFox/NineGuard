@@ -8,6 +8,7 @@
 #import "NGProfileStore.h"
 #import "NGHomeLayoutController.h"
 #import "NGDaemonClient.h"
+#import "NGLocalization.h"
 
 @interface NineGuardAppDelegate : UIResponder <UIApplicationDelegate>
 @property (nonatomic, strong) UIWindow *window;
@@ -74,7 +75,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
     [card addSubview:title];
 
     self.subtitleLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, 142, cardW - 40, 24)];
-    self.subtitleLabel.text = @"WireGuard 2.0 per iOS 9";
+    self.subtitleLabel.text = NGL(@"WireGuard 2.0 per iOS 9");
     self.subtitleLabel.font = [UIFont systemFontOfSize:15.0];
     self.subtitleLabel.textAlignment = NSTextAlignmentCenter;
     self.subtitleLabel.textColor = [UIColor colorWithRed:0.38 green:0.43 blue:0.50 alpha:1.0];
@@ -90,7 +91,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
     [card addSubview:statusBox];
 
     self.statusLabel = [[UILabel alloc] initWithFrame:CGRectMake(12, 10, statusBox.bounds.size.width - 24, 52)];
-    self.statusLabel.text = @"Verifica stato profilo VPN...";
+    self.statusLabel.text = NGL(@"Verifica stato profilo VPN...");
     self.statusLabel.numberOfLines = 0;
     self.statusLabel.font = [UIFont systemFontOfSize:16.0];
     self.statusLabel.textAlignment = NSTextAlignmentCenter;
@@ -100,7 +101,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     self.scanButton = [UIButton buttonWithType:UIButtonTypeSystem];
     self.scanButton.frame = CGRectMake(18, 266, cardW - 36, 44);
-    [self.scanButton setTitle:@"Importa QR WireGuard" forState:UIControlStateNormal];
+    [self.scanButton setTitle:NGL(@"Importa QR WireGuard") forState:UIControlStateNormal];
     [self.scanButton addTarget:self action:@selector(scanQR) forControlEvents:UIControlEventTouchUpInside];
     [self stylePrimaryButton:self.scanButton];
     self.scanButton.tag = 107;
@@ -108,7 +109,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     self.registerButton = [UIButton buttonWithType:UIButtonTypeSystem];
     self.registerButton.frame = CGRectMake(18, 318, cardW - 36, 44);
-    [self.registerButton setTitle:@"Verifica daemon 2.0" forState:UIControlStateNormal];
+    [self.registerButton setTitle:NGL(@"Verifica daemon 2.0") forState:UIControlStateNormal];
     [self.registerButton addTarget:self action:@selector(checkDaemon) forControlEvents:UIControlEventTouchUpInside];
     [self styleSecondaryButton:self.registerButton];
     self.registerButton.tag = 108;
@@ -116,7 +117,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     UIButton *editButton = [UIButton buttonWithType:UIButtonTypeSystem];
     editButton.frame = CGRectMake(18, 370, cardW - 36, 44);
-    [editButton setTitle:@"Connetti"
+    [editButton setTitle:NGL(@"Connetti")
                forState:UIControlStateNormal];
     [editButton addTarget:self action:@selector(toggleConnection)
         forControlEvents:UIControlEventTouchUpInside];
@@ -128,7 +129,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     self.removeButton = [UIButton buttonWithType:UIButtonTypeSystem];
     self.removeButton.frame = CGRectMake(18, 422, cardW - 36, 44);
-    [self.removeButton setTitle:@"Rimuovi profilo WireGuard 2.0" forState:UIControlStateNormal];
+    [self.removeButton setTitle:NGL(@"Rimuovi profilo WireGuard 2.0") forState:UIControlStateNormal];
     [self.removeButton addTarget:self action:@selector(removeProfile) forControlEvents:UIControlEventTouchUpInside];
     [self styleDangerButton:self.removeButton];
     self.removeButton.tag = 110;
@@ -136,7 +137,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     UIButton *testButton = [UIButton buttonWithType:UIButtonTypeSystem];
     testButton.frame = CGRectMake(18, 474, cardW - 36, 44);
-    [testButton setTitle:@"Test Keychain"
+    [testButton setTitle:NGL(@"Test Keychain")
                 forState:UIControlStateNormal];
     [testButton addTarget:self action:@selector(testKeychain)
         forControlEvents:UIControlEventTouchUpInside];
@@ -146,7 +147,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     UIButton *ipButton = [UIButton buttonWithType:UIButtonTypeSystem];
     ipButton.tag = 112;
-    [ipButton setTitle:@"Verifica IP pubblico"
+    [ipButton setTitle:NGL(@"Verifica IP pubblico")
              forState:UIControlStateNormal];
     [ipButton addTarget:self action:@selector(checkPublicIP)
         forControlEvents:UIControlEventTouchUpInside];
@@ -155,7 +156,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
     self.ipLabel = [[UILabel alloc] init];
     self.ipLabel.tag = 113;
-    self.ipLabel.text = @"IP pubblico: non verificato";
+    self.ipLabel.text = NGL(@"IP pubblico: non verificato");
     self.ipLabel.textAlignment = NSTextAlignmentCenter;
     self.ipLabel.numberOfLines = 2;
     self.ipLabel.font = [UIFont systemFontOfSize:14];
@@ -184,12 +185,12 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
                 setObject:result forKey:@"NGDaemonIPCAutoprobeResult"];
             [[NSUserDefaults standardUserDefaults] synchronize];
             if ([result isEqualToString:@"OK"]) {
-                self.subtitleLabel.text = @"Daemon 2.0 autenticato";
+                self.subtitleLabel.text = NGL(@"Daemon 2.0 autenticato");
                 [self refreshConnectionButton];
             } else {
                 [self showStatusText:[NSString stringWithFormat:
-                    @"Demone 2.0: %@", error.localizedDescription
-                        ?: @"risposta non valida"]];
+                    NGL(@"Demone 2.0: %@"), error.localizedDescription
+                        ?: NGL(@"risposta non valida")]];
             }
             NSLog(@"[NineGuard] DAEMON_IPC_READY=%@", result);
         }];
@@ -261,7 +262,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
                     code:1002
                     userInfo:@{
                         NSLocalizedDescriptionKey:
-                        @"Trovati piu profili NineGuard: selezione necessaria"
+                        NGL(@"Trovati piu profili NineGuard: selezione necessaria")
                     }];
 
                 completion(nil, multiple);
@@ -276,7 +277,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 }
 
 - (void)refreshProfileState {
-    [self showStatusText:@"Verifica stato profilo VPN..."];
+    [self showStatusText:NGL(@"Verifica stato profilo VPN...")];
     [self refreshConnectionButton];
 
     NSString *profileID = [NGProfileStore activeProfileID];
@@ -286,34 +287,34 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
             activeConfigurationDataWithStatus:&status];
         if (data.length > 0 && status == errSecSuccess) {
             [self showStatusText:
-                @"Profilo WireGuard 2.0 salvato nel Keychain."];
+                NGL(@"Profilo WireGuard 2.0 salvato nel Keychain.")];
             return;
         }
         [self showStatusText:[NSString stringWithFormat:
-            @"Profilo 2.0 non leggibile dal Keychain (%ld)",
+            NGL(@"Profilo 2.0 non leggibile dal Keychain (%ld)"),
             (long)status]];
         return;
     }
 
     [self loadManagerWithCompletion:^(NETunnelProviderManager *mgr, NSError *error) {
         if (error) {
-            [self showError:error phase:@"Lettura profilo"];
+            [self showError:error phase:NGL(@"Lettura profilo")];
             return;
         }
 
         self.manager = mgr;
 
         if (!mgr) {
-            [self showStatusText:@"Nessun profilo VPN configurato."];
+            [self showStatusText:NGL(@"Nessun profilo VPN configurato.")];
             return;
         }
 
         NETunnelProviderProtocol *proto = (NETunnelProviderProtocol *)mgr.protocolConfiguration;
-        NSString *bundleID = proto.providerBundleIdentifier ?: @"(vuoto)";
-        NSString *server = mgr.localizedDescription ?: @"(senza nome)";
+        NSString *bundleID = proto.providerBundleIdentifier ?: NGL(@"(vuoto)");
+        NSString *server = mgr.localizedDescription ?: NGL(@"(senza nome)");
 
         NSString *text = [NSString stringWithFormat:
-                          @"Profilo VPN presente.\nProvider: %@\nNome: %@",
+                          NGL(@"Profilo VPN presente.\nProvider: %@\nNome: %@"),
                           bundleID, server];
 
         [self showStatusText:text];
@@ -338,14 +339,14 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
     [NGDaemonClient sendCommand:@"STATUS" retries:1
         completion:^(NSString *reply, NSError *error) {
             if (error || !reply) {
-                [self setConnectionButtonTitle:@"Connetti" enabled:NO];
+                [self setConnectionButtonTitle:NGL(@"Connetti") enabled:NO];
                 return;
             }
             if ([reply rangeOfString:@"PROFILE=YES"].location != NSNotFound) {
-                [self setConnectionButtonTitle:@"Disconnetti" enabled:YES];
+                [self setConnectionButtonTitle:NGL(@"Disconnetti") enabled:YES];
                 [self startStatsTimer];
             } else {
-                [self setConnectionButtonTitle:@"Connetti"
+                [self setConnectionButtonTitle:NGL(@"Connetti")
                     enabled:[NGProfileStore activeProfileID] != nil];
                 [self stopStatsTimer];
             }
@@ -365,7 +366,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 - (void)stopStatsTimer {
     [self.statsTimer invalidate];
     self.statsTimer = nil;
-    self.subtitleLabel.text = @"Daemon 2.0 autenticato";
+    self.subtitleLabel.text = NGL(@"Daemon 2.0 autenticato");
 }
 
 /* "KEY=valore" da una risposta del daemon, nil se assente. */
@@ -383,12 +384,12 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
     NSString *age = [self field:@"HANDSHAKE_AGE" inReply:stats];
     NSString *handshake;
     if (!age || [age isEqualToString:@"NEVER"]) {
-        handshake = @"In attesa di handshake";
+        handshake = NGL(@"In attesa di handshake");
     } else {
         long long seconds = age.longLongValue;
         handshake = seconds < 120
-            ? [NSString stringWithFormat:@"Handshake %lld s fa", seconds]
-            : [NSString stringWithFormat:@"Handshake %lld min fa",
+            ? [NSString stringWithFormat:NGL(@"Handshake %lld s fa"), seconds]
+            : [NSString stringWithFormat:NGL(@"Handshake %lld min fa"),
                   seconds / 60];
     }
     long long rx = [self field:@"RX" inReply:stats].longLongValue;
@@ -401,9 +402,9 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
     NSString *text = [NSString stringWithFormat:@"%@ \u00b7 %@",
         handshake, traffic];
     if ([watch isEqualToString:@"WAITING"])
-        text = [text stringByAppendingString:@" \u00b7 rete assente"];
+        text = [text stringByAppendingString:NGL(@" \u00b7 rete assente")];
     else if ([watch isEqualToString:@"FAILING"])
-        text = [text stringByAppendingString:@" \u00b7 cambio rete..."];
+        text = [text stringByAppendingString:NGL(@" \u00b7 cambio rete...")];
     return text;
 }
 
@@ -423,9 +424,8 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
                 self.statsInFlight = NO;
                 [self stopStatsTimer];
                 [self showStatusText:[watch isEqualToString:@"STOPPED"]
-                    ? @"Tunnel fermato dal daemon: dopo il cambio rete "
-                      @"il server VPN non era raggiungibile in modo sicuro."
-                    : @"Tunnel non piu' attivo."];
+                    ? NGL(@"Tunnel fermato dal daemon: dopo il cambio rete il server VPN non era raggiungibile in modo sicuro.")
+                    : NGL(@"Tunnel non piu' attivo.")];
                 [self refreshConnectionButton];
                 return;
             }
@@ -449,23 +449,23 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 /* "NET_UP=OK ROUTES=2 FULL=YES BYPASS=1 DNS=YES ..." -> testo leggibile. */
 - (NSString *)connectedSummary:(NSString *)reply {
     BOOL full = [reply rangeOfString:@" FULL=YES"].location != NSNotFound;
-    NSString *dns = @"DNS di sistema";
+    NSString *dns = NGL(@"DNS di sistema");
     if ([reply rangeOfString:@" DNS=YES"].location != NSNotFound)
-        dns = @"DNS della VPN";
+        dns = NGL(@"DNS della VPN");
     else if ([reply rangeOfString:@" DNS=SKIPPED"].location != NSNotFound)
-        dns = @"DNS di sistema (profilo non full)";
-    return [NSString stringWithFormat:@"Connesso: %@.\n%@.",
-        full ? @"tutto il traffico IPv4 nel tunnel"
-             : @"solo le reti del profilo", dns];
+        dns = NGL(@"DNS di sistema (profilo non full)");
+    return [NSString stringWithFormat:NGL(@"Connesso: %@.\n%@."),
+        full ? NGL(@"tutto il traffico IPv4 nel tunnel")
+             : NGL(@"solo le reti del profilo"), dns];
 }
 
 - (void)toggleConnection {
-    [self setConnectionButtonTitle:@"Attendere..." enabled:NO];
+    [self setConnectionButtonTitle:NGL(@"Attendere...") enabled:NO];
     [NGDaemonClient sendCommand:@"STATUS" retries:1
         completion:^(NSString *reply, NSError *error) {
             if (error) {
                 [self showStatusText:[NSString stringWithFormat:
-                    @"Daemon 2.0: %@", error.localizedDescription]];
+                    NGL(@"Daemon 2.0: %@"), error.localizedDescription]];
                 [self refreshConnectionButton];
                 return;
             }
@@ -479,16 +479,16 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 - (void)connectTunnel {
     NSString *profileID = [NGProfileStore activeProfileID];
     if (!profileID) {
-        [self showStatusText:@"Nessun profilo: importa prima un QR."];
+        [self showStatusText:NGL(@"Nessun profilo: importa prima un QR.")];
         [self refreshConnectionButton];
         return;
     }
-    [self showStatusText:@"Avvio tunnel..."];
+    [self showStatusText:NGL(@"Avvio tunnel...")];
     [NGDaemonClient startProfileID:profileID
         completion:^(NSString *reply, NSError *error) {
             if (error || ![reply hasPrefix:@"START_PROFILE=OK"]) {
                 [self showDaemonReply:reply ?: error.localizedDescription
-                               prefix:@"Avvio fallito."];
+                               prefix:NGL(@"Avvio fallito.")];
                 [self refreshConnectionButton];
                 return;
             }
@@ -503,7 +503,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
                             }];
                         [self showDaemonReply:netReply ?:
                                 netError.localizedDescription
-                                       prefix:@"Rete non configurata, tunnel fermato."];
+                                       prefix:NGL(@"Rete non configurata, tunnel fermato.")];
                         return;
                     }
                     [self showStatusText:[self connectedSummary:netReply]];
@@ -513,11 +513,11 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 }
 
 - (void)disconnectTunnel {
-    [self showStatusText:@"Disconnessione..."];
+    [self showStatusText:NGL(@"Disconnessione...")];
     [NGDaemonClient sendCommand:@"STOP" retries:1
         completion:^(NSString *reply, NSError *error) {
             [self showDaemonReply:reply ?: error.localizedDescription
-                           prefix:@"Disconnesso."];
+                           prefix:NGL(@"Disconnesso.")];
             [self refreshConnectionButton];
         }];
 }
@@ -525,19 +525,19 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 #pragma mark - Actions
 
 - (void)checkDaemon {
-    [self showStatusText:@"Verifica daemon 2.0..."];
+    [self showStatusText:NGL(@"Verifica daemon 2.0...")];
     [NGDaemonClient sendCommand:@"STATUS" retries:2
         completion:^(NSString *reply, NSError *error) {
             if (error) {
                 [self showStatusText:[NSString stringWithFormat:
-                    @"Daemon 2.0: %@", error.localizedDescription]];
+                    NGL(@"Daemon 2.0: %@"), error.localizedDescription]];
                 return;
             }
             NSString *status = [reply
                 stringByTrimmingCharactersInSet:
                     [NSCharacterSet whitespaceAndNewlineCharacterSet]];
             [self showStatusText:[NSString stringWithFormat:
-                @"Daemon 2.0 autenticato.\n%@", status]];
+                NGL(@"Daemon 2.0 autenticato.\n%@"), status]];
         }];
 }
 
@@ -546,7 +546,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
         [self.window.rootViewController.view viewWithTag:112];
 
     button.enabled = NO;
-    self.ipLabel.text = @"Verifica IP pubblico in corso...";
+    self.ipLabel.text = NGL(@"Verifica IP pubblico in corso...");
 
     __weak NineGuardAppDelegate *weakSelf = self;
 
@@ -560,11 +560,11 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
         if (ip) {
             owner.ipLabel.text = [NSString stringWithFormat:
-                @"IPv4 pubblico: %@", ip];
+                NGL(@"IPv4 pubblico: %@"), ip];
         } else {
             owner.ipLabel.text = [NSString stringWithFormat:
-                @"Test IP: %@", error.localizedDescription
-                    ?: @"errore sconosciuto"];
+                NGL(@"Test IP: %@"), error.localizedDescription
+                    ?: NGL(@"errore sconosciuto")];
         }
     }];
 }
@@ -777,7 +777,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 }
 
 - (void)testKeychain {
-    [self showStatusText:@"Verifica Keychain..."];
+    [self showStatusText:NGL(@"Verifica Keychain...")];
 
     NSString *result = [NGKeychainSelfTest runTest];
     [self showStatusText:result];
@@ -795,7 +795,7 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
         if (!config) {
             [weakSelf showStatusText:
-                [NSString stringWithFormat:@"QR non valido: %@",
+                [NSString stringWithFormat:NGL(@"QR non valido: %@"),
                  error.localizedDescription]];
             return;
         }
@@ -804,15 +804,15 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
             saveConfigurationText:code error:&error];
         if (!profileID) {
             [weakSelf showStatusText:
-                [NSString stringWithFormat:@"Salvataggio fallito: %@",
-                 error.localizedDescription ?: @"errore sconosciuto"]];
+                [NSString stringWithFormat:NGL(@"Salvataggio fallito: %@"),
+                 error.localizedDescription ?: NGL(@"errore sconosciuto")]];
             return;
         }
 
         NSArray *peers = config[@"peers"];
         [weakSelf showStatusText:
             [NSString stringWithFormat:
-             @"Profilo WireGuard 2.0 salvato (%lu peer).",
+             NGL(@"Profilo WireGuard 2.0 salvato (%lu peer)."),
              (unsigned long)peers.count]];
         [weakSelf refreshConnectionButton];
     };
@@ -938,20 +938,20 @@ didFinishLaunchingWithOptions:(NSDictionary *)options {
 
 - (void)removeProfile {
     /* Prima ferma il tunnel (STOP esegue anche NET_DOWN), poi rimuove. */
-    [self setConnectionButtonTitle:@"Attendere..." enabled:NO];
-    [self showStatusText:@"Arresto tunnel e rimozione profilo..."];
+    [self setConnectionButtonTitle:NGL(@"Attendere...") enabled:NO];
+    [self showStatusText:NGL(@"Arresto tunnel e rimozione profilo...")];
     [NGDaemonClient sendCommand:@"STOP" retries:2
         completion:^(NSString *reply, NSError *error) {
             BOOL stopped = !error && [reply hasPrefix:@"STOP=OK"];
             OSStatus status = [NGProfileStore removeActiveProfile];
             if (status == errSecSuccess || status == errSecItemNotFound) {
                 [self showStatusText:stopped
-                    ? @"Tunnel fermato, profilo WireGuard 2.0 rimosso."
-                    : @"Profilo rimosso. Attenzione: arresto tunnel non confermato dal daemon."];
+                    ? NGL(@"Tunnel fermato, profilo WireGuard 2.0 rimosso.")
+                    : NGL(@"Profilo rimosso. Attenzione: arresto tunnel non confermato dal daemon.")];
                 [self refreshProfileState];
             } else {
                 [self showStatusText:[NSString stringWithFormat:
-                    @"Rimozione profilo fallita (%ld)", (long)status]];
+                    NGL(@"Rimozione profilo fallita (%ld)"), (long)status]];
                 [self refreshConnectionButton];
             }
         }];

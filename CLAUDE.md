@@ -39,7 +39,7 @@ Luke ha chiesto e autorizzato full tunnel + DNS (default via coppia /1,
 DNS via configd temporaneo): non è più vietato *in quel flusso*, ma ogni
 test deve ripristinare. Test: `DaemonPrototype/tests/device-start-profile.sh
 install|uapi|net|peer|full|crash|bypass|watch|netchange` (peer/full/crash: ngtestpeer, vedi
-`TestPeer/README.md`, IP PC 10.10.99.2). Avvio app da SSH: `uiopen
+`TestPeer/README.md`, IP LAN del PC). Avvio app da SSH: `uiopen
 nineguard://` (iPad sbloccato). F3 con profilo reale superato
 (IP pubblico = server VPN). Verifica post-F3 pulita. Fase 2: watchdog cambio rete fatto e verificato
 (`watch` e `netchange` con Luke OK); MTU del profilo fatta (0.3.2);

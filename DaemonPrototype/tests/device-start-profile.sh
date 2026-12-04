@@ -162,7 +162,7 @@ if [ "$PHASE" = full ]; then
     expect "NET_UP=OK" "$(ctl NET_UP)"
     expect "FULL=YES" "$(ctl STATUS)"
     expect "IF=utun0" "$(rsh "$REMOTE/ngroute get 1.1.1.1 8.8.8.8")"
-    expect "IF=en0" "$(rsh "$REMOTE/ngroute get 10.10.99.2")"
+    expect "IF=en0" "$(rsh "$REMOTE/ngroute get ${LAN_HOST:?impostare LAN_HOST, un IP della LAN es. il PC}")"
     echo "SCUTIL_SERVICE_KEYS=$(svc) GLOBAL_DNS_VPN=$(scdns)"
     rsh "printf 'show State:/Network/Global/IPv4\nquit\n' | scutil | grep PrimaryInterface"
     expect "UDP_ECHO=OK" "$(rsh "$REMOTE/ngudpprobe 10.253.92.1 7 echo")"

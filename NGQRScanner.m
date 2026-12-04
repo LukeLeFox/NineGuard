@@ -1,4 +1,5 @@
 #import "NGQRScanner.h"
+#import "NGLocalization.h"
 #import <AVFoundation/AVFoundation.h>
 
 @interface NGQRScanner () <AVCaptureMetadataOutputObjectsDelegate>
@@ -15,7 +16,7 @@
 
     UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem];
     cancel.frame = CGRectMake(20, 35, 100, 44);
-    [cancel setTitle:@"Annulla" forState:UIControlStateNormal];
+    [cancel setTitle:NGL(@"Annulla") forState:UIControlStateNormal];
     [cancel setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [cancel addTarget:self action:@selector(cancelScan)
       forControlEvents:UIControlEventTouchUpInside];
@@ -119,8 +120,8 @@ didOutputMetadataObjects:(NSArray *)objects
 
 - (void)cameraError {
     UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:@"Fotocamera non disponibile"
-        message:@"Controlla i permessi fotocamera di NineGuard."
+        alertControllerWithTitle:NGL(@"Fotocamera non disponibile")
+        message:NGL(@"Controlla i permessi fotocamera di NineGuard.")
         preferredStyle:UIAlertControllerStyleAlert];
 
     [alert addAction:[UIAlertAction
