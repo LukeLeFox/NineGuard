@@ -223,6 +223,29 @@ invece non si riconnette in automatico.
 
 Il tunnel resta attivo anche chiudendo l'app: a gestirlo è il daemon.
 
+#### Lingua dell'app
+
+NineGuard non ha un'impostazione della lingua: usa quella dell'iPad.
+Le lingue disponibili sono italiano, inglese, francese, tedesco e
+spagnolo; con qualsiasi altra lingua di sistema l'interfaccia è in
+inglese. Per cambiarla:
+
+1. Apri **Impostazioni → Generali → Lingua e zona → Lingua iPad** (su
+   iPhone: **Lingua iPhone**).
+2. Scegli la lingua e conferma. iOS riavvia l'interfaccia (qualche
+   secondo).
+3. Riapri NineGuard: pulsanti, messaggi di stato ed errori sono nella
+   nuova lingua.
+
+Profili e configurazione non cambiano. Le risposte tecniche del daemon
+che a volte compaiono nel riquadro di stato (per esempio `STOP=OK`)
+restano uguali in tutte le lingue.
+
+Per correggere una traduzione o aggiungerne una, vedi
+`tools/localization/strings.py`: contiene la tabella di tutti i testi e
+genera i file `Resources/<lingua>.lproj/Localizable.strings` (`check`,
+poi `generate`).
+
 ### 7. Disinstallazione
 
 1. Nell'app: **Disconnetti**, poi **Rimuovi profilo WireGuard 2.0**.
@@ -491,6 +514,29 @@ does not reconnect automatically.
 - **"Verifica daemon 2.0"** and **"Test Keychain"**: diagnostics.
 
 The tunnel stays up even if you close the app: the daemon manages it.
+
+#### App language
+
+NineGuard has no language setting of its own: it uses the iPad's
+language. Available languages are Italian, English, French, German and
+Spanish; with any other system language the interface is in English. To
+change it:
+
+1. Open **Settings → General → Language & Region → iPad Language** (on
+   iPhone: **iPhone Language**).
+2. Pick the language and confirm. iOS restarts the interface (a few
+   seconds).
+3. Reopen NineGuard: buttons, status messages and errors are in the new
+   language.
+
+Profiles and configuration are unchanged. Technical daemon replies that
+sometimes appear in the status box (for example `STOP=OK`) are the same
+in every language.
+
+To fix a translation or add one, see `tools/localization/strings.py`: it
+holds the table of all texts and generates the
+`Resources/<language>.lproj/Localizable.strings` files (`check`, then
+`generate`).
 
 ### 7. Uninstalling
 
